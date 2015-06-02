@@ -9,19 +9,20 @@ apt-get install python-virtualenv redis-server
 Create a non-root user to run the service - just in case:
 
 ```
-# useradd -m pypipins
+useradd -m pypipins
+passwd pypipins
+su pypipins
 ```
 
-Now, we're ready to install the package itself
+Now, we're ready to install the package itself into a virtualenv (as user):
 
 ```
-# cd /home/pypipins
-# su pypipins
-$ virtualenv env
-$ source env/bin/activate
-$ git clone https://github.com/badges/pypipins
-$ cd pypipins
-$ python setup.py develop
+cd /home/pypipins
+virtualenv env
+source env/bin/activate
+git clone https://github.com/badges/pypipins
+cd pypipins
+python setup.py develop
 ```
 
 Note, that you will most likely also need the PRs #41 and #42 if they are not merged at this point.
@@ -29,7 +30,7 @@ Note, that you will most likely also need the PRs #41 and #42 if they are not me
 To run the app, we can now type (as user pypipins)
 
 ```
-# /home/pypipins/env/bin/twistd -n web --class shields.shields.io
+/home/pypipins/env/bin/twistd -n web --class shields.shields.io
 ```
 
 This is nice so far but what about autostart when the server is rebooted etc? There is a neat tool called supervisor which can do the job with just little configuration. Terminate your pypipins, back to the root account and:
